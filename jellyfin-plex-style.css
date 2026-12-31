@@ -1,0 +1,140 @@
+/* Plex-style theme for Jellyfin (web). Paste into Dashboard > Branding > Custom CSS code. */
+
+:root {
+  --px-accent: #e5a00d;
+  --px-accent-hover: #f5b426;
+  --px-bg: #1f2326;
+  --px-bar: #191a1c;
+  --px-panel: #282a2d;
+  --px-text: #eee;
+  --px-muted: #999;
+
+  /* Jellyfin 10.11+ / 12 theme variables */
+  --jf-palette-primary-main: #e5a00d;
+  --jf-palette-primary-dark: #cc7b19;
+  --jf-palette-primary-light: #f5b426;
+  --jf-palette-primary-contrastText: #111;
+  --jf-palette-background-default: #1f2326;
+  --jf-palette-background-paper: #282a2d;
+}
+
+/* Backgrounds */
+html, body, .backgroundContainer, .dialog, .formDialogHeader, .formDialogFooter {
+  background-color: var(--px-bg);
+  color: var(--px-text);
+}
+.backgroundContainer.withBackdrop { background-color: rgba(31, 35, 38, 0.86); }
+
+/* Top bar */
+.skinHeader, .skinHeader-withBackground, .MuiAppBar-root {
+  background: var(--px-bar) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Sidebar */
+.mainDrawer, .MuiDrawer-paper {
+  background: var(--px-bar) !important;
+  border-right: 0 !important;
+}
+.navMenuOption:hover, .MuiDrawer-paper .MuiListItemButton-root:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+.navMenuOption-selected, .MuiDrawer-paper .MuiListItemButton-root.Mui-selected {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--px-accent) !important;
+}
+.navMenuOption-selected .navMenuOptionIcon,
+.MuiDrawer-paper .Mui-selected .MuiListItemIcon-root { color: var(--px-accent) !important; }
+
+/* Tabs */
+.emby-tab-button-active, .MuiTab-root.Mui-selected { color: var(--px-accent) !important; }
+.MuiTabs-indicator { background-color: var(--px-accent) !important; }
+
+/* Posters: tight corners, accent outline on hover, left-aligned titles */
+.cardScalable, .cardImageContainer, .cardContent, .cardOverlayContainer, .cardPadder {
+  border-radius: 4px !important;
+}
+.card-hoverable .cardScalable:hover { box-shadow: 0 0 0 2px var(--px-accent); }
+.cardText { text-align: left !important; }
+.cardText-first { font-weight: 600; }
+.cardText-secondary { color: var(--px-muted); }
+
+/* Progress bars and watched/unwatched badges */
+.itemProgressBarForeground, .mdl-slider-background-lower { background-color: var(--px-accent) !important; }
+.countIndicator, .playedIndicator {
+  background: var(--px-accent) !important;
+  color: #111 !important;
+}
+.mdl-slider::-webkit-slider-thumb { background: var(--px-accent) !important; }
+.mdl-slider::-moz-range-thumb { background: var(--px-accent) !important; }
+
+/* Buttons */
+.button-submit, .raised.button-submit, .MuiButton-containedPrimary {
+  background: var(--px-accent) !important;
+  color: #111 !important;
+  border-radius: 4px !important;
+}
+.button-submit:hover, .MuiButton-containedPrimary:hover { background: var(--px-accent-hover) !important; }
+
+/* Detail page: amber Play button, see-through ribbon */
+.mainDetailButtons .btnPlay {
+  background: var(--px-accent);
+  color: #111;
+  border-radius: 4px;
+  padding: 0.5em 1.2em;
+  margin-right: 0.6em;
+}
+.mainDetailButtons .btnPlay:hover { background: var(--px-accent-hover); }
+.detailRibbon { background: transparent !important; }
+
+/* Inputs, menus */
+.emby-input, .emby-textarea, .emby-select-withcolor {
+  background: var(--px-panel) !important;
+  border-radius: 4px;
+}
+.emby-input:focus, .emby-textarea:focus, .emby-select-withcolor:focus { border-color: var(--px-accent) !important; }
+.actionSheet, .MuiMenu-paper { background: var(--px-panel) !important; }
+
+/* Links and focus */
+.button-link:hover, .textActionButton:hover { color: var(--px-accent) !important; }
+
+/* ---- Libraries in a left sidebar (Modern layout, windows 900px and wider) ---- */
+@media (min-width: 900px) {
+  body:not(.dashboardDocument):has(.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a) {
+    --px-side: 230px;
+  }
+  body[class]:has(.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a):not(.dashboardDocument) .MuiAppBar-root {
+    left: var(--px-side);
+    width: auto;
+    right: 0;
+    backdrop-filter: none !important; /* would trap the fixed sidebar */
+  }
+  body:not(.dashboardDocument):has(.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a) main.MuiBox-root {
+    margin-left: var(--px-side);
+    width: calc(100% - var(--px-side));
+  }
+  body:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:has(> a) {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--px-side);
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    margin: 0;
+    padding: 8px;
+    overflow-y: auto;
+    background: var(--px-bar);
+    z-index: 1;
+  }
+  body:not(.dashboardDocument) .MuiAppBar-root .MuiToolbar-root > .MuiStack-root:has(> a) > * {
+    justify-content: flex-start;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 9px 12px;
+    text-align: left;
+    text-transform: none;
+  }
+}
